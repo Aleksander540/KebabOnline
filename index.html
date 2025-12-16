@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kebab Online</title>
+  <style>
+    body { font-family: Arial, sans-serif; background:#1e1e1e; color:#fff; margin:0; }
+    header { background:#ff9800; padding:12px; text-align:center; font-size:20px; font-weight:bold; }
+    #container { display:flex; height:calc(100vh - 56px); }
+    #rooms { width:220px; background:#2a2a2a; padding:10px; }
+    #rooms button { width:100%; margin-bottom:8px; padding:8px; cursor:pointer; }
+    #chat { flex:1; display:flex; flex-direction:column; }
+    #messages { flex:1; padding:10px; overflow-y:auto; background:#121212; }
+    #input { display:flex; }
+    #input input { flex:1; padding:10px; border:none; }
+    #input button { padding:10px; background:#ff9800; border:none; cursor:pointer; }
+    .msg { margin-bottom:6px; }
+    .system { color:#aaa; font-style:italic; }
+  </style>
+</head>
+<body>
+  <header>🥙 Kebab Online</header>
+  <div id="container">
+    <div id="rooms">
+      <h3>Serwery</h3>
+      <button onclick="joinRoom('Kebab o 2 w nocy')">🌙 Kebab o 2 w nocy</button>
+      <button onclick="joinRoom('Vege kebab')">🥬 Vege kebab</button>
+      <button onclick="joinRoom('Szkolna budka')">🏫 Szkolna budka</button>
+    </div>
+    <div id="chat">
+      <div style="padding:8px;background:#1f1f1f;border-bottom:1px solid #333;display:flex;gap:10px;align-items:center;">
+        <span>🥙 Twój kebab:</span>
+        <select id="meat">
+          <option>Kurczak</option>
+          <option>Wołowina</option>
+          <option>Falafel</option>
+        </select>
+        <select id="sauce">
+          <option>Czosnkowy</option>
+          <option>Ostry</option>
+          <option>Mieszany</option>
+        </select>
+        <button onclick="eatKebab()">Zjedz kęsa</button>
+      </div>
+      <div id="messages"></div>
+      <div id="input">
+        <input id="msgInput" placeholder="Napisz coś przy kebabie…" />
+        <button onclick="sendMsg()">Wyślij</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let currentRoom = null;
+    const messages = document.getElementById('messages');
+
+    function systemMsg(text) {
+      const div = document.createElement('div');
+      div.className = 'msg system';
+      div.textContent = text;
+      messages.appendChild(div);
+      messages.scrollTop = messages.scrollHeight;
+    }
+
+    function joinRoom(room) {
+      messages.innerHTML = '';
+      currentRoom = room;
+      systemMsg('Dołączono do pokoju: ' + room);
+      systemMsg('🍖 Dostajesz wirtualnego kebaba');
+    }
+
+    let bites = 5;
+
+    function eatKebab() {
+      if (!currentRoom) return alert('Najpierw wybierz serwer!');
+      if (bites <= 0) return systemMsg('🥙 Kebab zjedzony do końca');
+      bites--;
+      systemMsg('🍴 Jesz kęsa kebaba (' + bites + ' zostało)');
+    }
+
+    function sendMsg() {
+      if (!currentRoom) return alert('Najpierw wybierz serwer!');
+      const input = document.getElementById('msgInput');
+      if (!input.value) return;
+      const div = document.createElement('div');
+      div.className = 'msg';
+      div.textContent = 'Ty: ' + input.value;
+      messages.appendChild(div);
+      input.value = '';
+      messages.scrollTop = messages.scrollHeight;
+    }
+  </script>
+</body>
+</html>
